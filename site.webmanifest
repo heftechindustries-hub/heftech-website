@@ -1,0 +1,12 @@
+{
+  "name": "Heftech Industries",
+  "short_name": "Heftech",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0d1f30",
+  "theme_color": "#0d1f30",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
