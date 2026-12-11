@@ -26,3 +26,11 @@ Static site served by GitHub Pages at https://heftechindustries.com (see `CNAME`
   - grinding-steel-beam: Josh Beech (unsplash.com/@ig_joshabeech)
   - steel-fabrication-cutting: Cemrecan Yurtman (unsplash.com/@cmrcn_)
 - Name new photos descriptively (e.g. `warehouse-sinnar-70000-sqft.webp`), compress to WebP under ~200 KB, and always write `alt` text.
+
+## Enquiry form (Web3Forms)
+The contact form posts to [Web3Forms](https://web3forms.com), which emails each enquiry to the address the access key was created with.
+- The key goes in `index.html`, in the hidden field `<input type="hidden" name="access_key" value="...">`. It's designed to be public, so it's safe in the page.
+- Until a real key is set, the form falls back to opening the visitor's email app.
+- The WhatsApp estimator also emails a copy of each enquiry, so a lead isn't lost if the visitor never presses Send in WhatsApp.
+- Spam protection: a hidden `botcheck` field. If spam gets through, turn on hCaptcha in the Web3Forms dashboard.
+- Free plan: 250 submissions per month.

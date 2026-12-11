@@ -95,12 +95,39 @@ $('#q').addEventListener('submit',ev=>{ev.preventDefault();
   const type=document.querySelector('input[name=qt]:checked').value;
   const extras=[$('#crane').checked&&'EOT crane',$('#mezz').checked&&'Mezzanine',$('#erect').checked?'Erection included':'Supply only'].filter(Boolean).join(', ');
   const t=`Enquiry from website\nName: ${qn.value}\nPhone: ${qp.value}\nType: ${type}\nSize: ${L.value} x ${W.value} ft (≈ ${fmtIN(L.value*W.value)} sq ft), eave ${H.value} ft\nOptions: ${extras}\nLocation: ${$('#qs').value}`;
-  window.gtag&&gtag('event','generate_lead',{method:'whatsapp_estimator'});
+  track('whatsapp_estimator');
+  if(w3fKey()&&!document.querySelector('#f input[name=botcheck]').checked){const fd=new FormData();fd.set('access_key',w3fKey());fd.set('subject','Estimator enquiry (sent to WhatsApp): '+qn.value.trim());fd.set('from_name','heftechindustries.com');fd.set('message',t);
+    try{fetch(W3F,{method:'POST',body:fd,headers:{Accept:'application/json'},keepalive:true})}catch(e){}}
   location.href='https://wa.me/919730749731?text='+encodeURIComponent(t);
 });
 }
-if($('#f'))$('#f').addEventListener('submit',ev=>{ev.preventDefault();const n=$('#n'),p=$('#p'),e=$('#e'),m=$('#m');
-  location.href='mailto:sales@heftechindustries.com?subject='+encodeURIComponent('Website enquiry from '+n.value)+'&body='+encodeURIComponent('Name: '+n.value+'\nPhone: '+p.value+'\nEmail: '+e.value+'\n\n'+m.value)});
+/* ---------- Enquiry form (Web3Forms) ---------- */
+const W3F='https://api.web3forms.com/submit';
+const w3fKey=()=>{const k=document.querySelector('#f input[name=access_key]');return k&&!/^YOUR_/.test(k.value)?k.value:''};
+const track=(m)=>{window.gtag&&gtag('event','generate_lead',{method:m})};
+const f=$('#f');
+if(f)f.addEventListener('submit',async ev=>{ev.preventDefault();
+  const n=$('#n'),p=$('#p'),e=$('#e'),m=$('#m'),st=$('#fstatus'),btn=f.querySelector('button[type=submit]');
+  st.className='fstatus';
+  if(!n.value.trim()){st.textContent='Please add your name.';n.focus();return}
+  if(p.value.replace(/\D/g,'').length<10){st.textContent='Please add a valid phone number so we can call you back.';p.focus();return}
+  if(!w3fKey()){ // not configured yet: fall back to email app
+    location.href='mailto:sales@heftechindustries.com?subject='+encodeURIComponent('Website enquiry from '+n.value)+'&body='+encodeURIComponent('Name: '+n.value+'\nPhone: '+p.value+'\nEmail: '+e.value+'\n\n'+m.value);return}
+  const label=btn.innerHTML;btn.disabled=true;btn.textContent='Sending…';st.textContent='';
+  try{
+    const fd=new FormData(f);fd.set('subject','Website enquiry: '+n.value.trim());fd.set('page',location.href);
+    const r=await fetch(W3F,{method:'POST',body:fd,headers:{Accept:'application/json'}});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.success)throw new Error(d.message||'Request failed');
+    track('contact_form');
+    f.innerHTML='<h3>Thank you!</h3><p>We have received your enquiry and will call you back shortly. For anything urgent, call <a href="tel:+919730749731" style="font-weight:600;color:var(--navy)">+91 97307 49731</a>.</p>';
+    f.classList.add('sent');
+  }catch(err){
+    st.className='fstatus err';
+    st.innerHTML='Sorry, your enquiry could not be sent. Please <a href="tel:+919730749731">call +91 97307 49731</a> or <a href="https://wa.me/919730749731" target="_blank" rel="noopener">message us on WhatsApp</a>.';
+    btn.disabled=false;btn.innerHTML=label;
+  }
+});
 
 /* ---------- Reveal, counters, meter ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});

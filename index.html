@@ -530,16 +530,22 @@
         <div class="ci rv d3"><div class="i"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><small>GSTIN</small><div>27AAHCH8724N1ZY</div></div></div>
       </div>
     </div>
-    <form class="cform rv d1" id="f">
+    <form class="cform rv d1" id="f" action="https://api.web3forms.com/submit" method="POST">
       <h3>Send an enquiry</h3>
       <p>Tell us about your project and we'll get back to you quickly.</p>
+      <!-- Web3Forms: paste the access key from web3forms.com below (it is safe to be public) -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New website enquiry – Heftech Industries">
+      <input type="hidden" name="from_name" value="heftechindustries.com">
+      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="fields">
-        <label class="sr-only" for="n">Name</label><input class="field" id="n" placeholder="Name" required autocomplete="name">
-        <label class="sr-only" for="p">Phone</label><input class="field" id="p" placeholder="Phone" required type="tel" autocomplete="tel">
-        <label class="sr-only" for="e">Email</label><input class="field full" id="e" placeholder="Email" type="email" autocomplete="email">
-        <label class="sr-only" for="m">Project details</label><textarea class="field full" id="m" placeholder="Project details: type, size, location, timeline"></textarea>
+        <label class="sr-only" for="n">Name / company</label><input class="field" id="n" name="name" placeholder="Name / company *" required autocomplete="name">
+        <label class="sr-only" for="p">Phone</label><input class="field" id="p" name="phone" placeholder="Phone *" required type="tel" autocomplete="tel" inputmode="tel">
+        <label class="sr-only" for="e">Email</label><input class="field full" id="e" name="email" placeholder="Email" type="email" autocomplete="email">
+        <label class="sr-only" for="m">Project details</label><textarea class="field full" id="m" name="message" placeholder="Project details: type, size, location, timeline"></textarea>
       </div>
-      <button class="btn dark-btn" type="submit">Send enquiry by email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn dark-btn" type="submit">Send enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="fstatus" id="fstatus" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
