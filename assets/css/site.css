@@ -443,3 +443,18 @@ footer .giant{font-family:var(--display);font-weight:800;font-size:clamp(80px,17
 @media (max-width:640px){.facts{grid-template-columns:1fr}.page-hero{padding:130px 0 70px}}
 .sector h3 a:hover,.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
 .about-sec{background:var(--alt)}
+
+/* Photos */
+.page-hero .bgimg,.sec-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.page-hero .bgimg{opacity:.42}
+.page-hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,18,27,.94) 0%,rgba(8,18,27,.7) 55%,rgba(8,18,27,.35) 100%)}
+.sec-bg{opacity:.13;mix-blend-mode:luminosity}
+.fig{margin:32px 0}
+.fig img{border-radius:18px;width:100%;height:auto;display:block;background:var(--alt)}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin-top:10px}
+.fig.side{float:right;width:min(42%,288px);margin:6px 0 20px 30px}
+.prose h3{clear:both}
+.proj .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.proj:hover .vis img{transform:scale(1.06)}
+.proj .vis .photo-tag{position:absolute;bottom:12px;right:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:rgba(8,18,27,.75);color:#fff;padding:4px 9px;border-radius:999px}
+@media (max-width:640px){.fig.side{float:none;width:100%;max-width:320px;margin:20px 0}}

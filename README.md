@@ -17,3 +17,12 @@ Static site served by GitHub Pages at https://heftechindustries.com (see `CNAME`
 ## After deploying
 - Submit `https://heftechindustries.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - Keep the business name, address and phone number identical here and on the Google Business Profile.
+
+## Photos
+- `assets/img/mmrda-girder-erection*` and `assets/img/peb-steel-frame-rafters-purlins.webp`: Heftech's own project photos.
+- `assets/img/stock/`: free photos from [Unsplash](https://unsplash.com/license) (commercial use allowed, attribution appreciated). They're used only as backgrounds and labelled illustrations, never as Heftech projects. Replace them with real site photos when available.
+  - steel-building-interior-clear-span, empty-warehouse-steel-columns: Craftsman Concrete Floors (unsplash.com/@craftsmanconcrete_official)
+  - warehouse-racking-high-eave: Lance Chang (unsplash.com/@carmendis)
+  - grinding-steel-beam: Josh Beech (unsplash.com/@ig_joshabeech)
+  - steel-fabrication-cutting: Cemrecan Yurtman (unsplash.com/@cmrcn_)
+- Name new photos descriptively (e.g. `warehouse-sinnar-70000-sqft.webp`), compress to WebP under ~200 KB, and always write `alt` text.
