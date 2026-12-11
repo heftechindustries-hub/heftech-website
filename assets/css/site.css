@@ -461,3 +461,8 @@ footer .giant{font-family:var(--display);font-weight:800;font-size:clamp(80px,17
 .proj .vis .photo-tag{position:absolute;bottom:12px;right:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:rgba(8,18,27,.75);color:#fff;padding:4px 9px;border-radius:999px}
 @media (max-width:640px){.fig.side{float:none;width:100%;max-width:320px;margin:20px 0}}
 @media (max-width:640px){.proj.wide{grid-column:auto}}
+.fstatus{font-size:14px;margin:14px 0 0;min-height:1.2em;color:var(--mut)}
+.fstatus.err{color:#b3261e}
+.fstatus a{font-weight:600;text-decoration:underline}
+.cform.sent h3{color:var(--navy)}
+.cform button[disabled]{opacity:.7;cursor:progress}
